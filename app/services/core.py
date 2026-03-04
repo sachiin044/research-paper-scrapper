@@ -18,7 +18,7 @@ class CoreAdapter(BaseSearchAdapter):
         results = []
         try:
             params = {
-                "q": request.and_query(" AND "),
+                "q": request.and_quoted_query(" AND "),
                 "limit": 100, # CORE max per page
             }
             

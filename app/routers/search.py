@@ -6,13 +6,12 @@ router = APIRouter(prefix="/search", tags=["Search"])
 
 @router.post("", response_model=SearchResponse)
 async def search_papers(request: SearchRequest):
-    papers = await aggregate_search(request)
+    grouped_papers = await aggregate_search(request)
     
-    # Final safety catch for any empty titles that slip through
-    valid_papers = [p for p in papers if p.title and p.title.strip()]
+    total_count = sum(len(papers) for papers in grouped_papers.values())
     
     return SearchResponse(
         query=request.keywords,
-        results_count=len(valid_papers),
-        results=valid_papers
+        results_count=total_count,
+        results=grouped_papers
     )

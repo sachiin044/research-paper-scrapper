@@ -1,0 +1,317 @@
+{
+  "query": "Embodied AI, Physical AI, Vision-Language-Action models, Embodied reasoning, Robot learning, Generalist robotics, Autonomous manipulation, Human-robot interaction, Robot foundation models, World models, Multimodal foundation models, Unified tokenization multimodal, Vision-language models, Vision-language-action, Physics-aware neural networks, Causal reasoning AI, Generative world simulation, 3D scene reconstruction, 4D scene understanding, Neural Radiance Fields (NeRF), Gaussian splatting, Spatial intelligence AI, Digital twin AI, Scene graph generation, Monocular depth estimation, Autonomous agents, Multi-agent coordination, Robot planning systems, Task and motion planning, Robot imitation learning, Self-supervised robot learning, Swarm robotics, Edge AI inference, On-device AI models, Neuromorphic computing, AI inference accelerators, AI digital simulation environments, AI training simulation, Satellite sensing AI, Planetary intelligence",
+  "results_count": 64,
+  "results": {
+    "Embodied AI": [],
+    "Physical AI": [
+      {
+        "title": "NVIDIA's Approach to Physical AI and Robotics",
+        "url": "https://www.semanticscholar.org/paper/7b6124db885f5fee565e0c75ce01e9622804d267"
+      },
+      {
+        "title": "„Physical AI wird den Markt revolutionieren“",
+        "url": "https://www.semanticscholar.org/paper/e48a897e998bccf94c01c9a7c742cde131b8ed7f"
+      },
+      {
+        "title": "Gemini Robotics: Bringing AI into the Physical World",
+        "url": "https://www.semanticscholar.org/paper/483529b13e5ae113204185843a8df94ee8d98447"
+      },
+      {
+        "title": "Explainable AI for Cyber-Physical Systems: Issues and Challenges",
+        "url": "https://ieeexplore.ieee.org/ielx7/6287639/6514899/10516690.pdf"
+      },
+      {
+        "title": "The Stochastic Parrot: a physical AI Cohabitant",
+        "url": "https://www.semanticscholar.org/paper/0352b845c64cd4b0d1d2064d85c6d59763cd6e3d"
+      },
+      {
+        "title": "BadRobot: Jailbreaking LLM-based Embodied AI in the Physical World",
+        "url": "https://www.semanticscholar.org/paper/a6659669c152bd592e233e3d23d7b90b838dc629"
+      },
+      {
+        "title": "Comparison and Investigation of AI-Based Approaches for Cyberattack Detection in Cyber-Physical Systems",
+        "url": "https://ieeexplore.ieee.org/ielx7/6287639/6514899/10445341.pdf"
+      },
+      {
+        "title": "Optimizing V2G Dynamics: An AI-Enhanced Secure Protocol for Energy Management in Industrial Cyber-Physical Systems",
+        "url": "https://www.semanticscholar.org/paper/73cf68e7c344a10292f5733ff720611be0c4d5ee"
+      },
+      {
+        "title": "A Survey and Perspective on Industrial Cyber-Physical Systems (ICPS): From ICPS to AI-Augmented ICPS",
+        "url": "https://ieeexplore.ieee.org/ielx7/9984155/10144586/10285426.pdf"
+      },
+      {
+        "title": "Benchmarking Progress to Infant-Level Physical Reasoning in AI",
+        "url": "https://www.semanticscholar.org/paper/414a476f83634e3b452b243ed7460c9ef3d1aaa4"
+      },
+      {
+        "title": "On the Intersection of Explainable and Reliable AI for Physical Fatigue Prediction",
+        "url": "https://ieeexplore.ieee.org/ielx7/6287639/6514899/09831436.pdf"
+      }
+    ],
+    "Vision-Language-Action models": [],
+    "Embodied reasoning": [],
+    "Robot learning": [],
+    "Generalist robotics": [
+      {
+        "title": "Gemini Robotics 1.5: Pushing the Frontier of Generalist Robots with Advanced Embodied Reasoning, Thinking, and Motion Transfer",
+        "url": "https://www.semanticscholar.org/paper/854827286b3712b6f224af4af36478756a74c180"
+      }
+    ],
+    "Autonomous manipulation": [],
+    "Human-robot interaction": [
+      {
+        "title": "Using human-robot interaction to assess emotion recognition in dialysis patients: A preliminary study.",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/41655342/"
+      },
+      {
+        "title": "Human-robot Interaction",
+        "url": "https://www.semanticscholar.org/paper/f6a6829b7de3a9d1feae5bee27ae3e9d614321a4"
+      },
+      {
+        "title": "Human-Robot Interaction Review: Challenges and Solutions for Modern Industrial Environments",
+        "url": "https://ieeexplore.ieee.org/ielx7/6287639/9312710/09493209.pdf"
+      },
+      {
+        "title": "A Review of Intent Detection, Arbitration, and Communication Aspects of Shared Control for Physical Human-Robot Interaction",
+        "url": "https://asmedigitalcollection.asme.org/appliedmechanicsreviews/article-pdf/70/1/010804/5964415/amr_070_01_010804.pdf"
+      },
+      {
+        "title": "The role of trust in human-robot interaction",
+        "url": "https://link.springer.com/content/pdf/10.1007%2F978-3-319-64816-3_8.pdf"
+      },
+      {
+        "title": "Human-Robot Interaction Efficiency and Human-Robot Collaboration",
+        "url": "https://www.semanticscholar.org/paper/3016e19459ffec2cfb65085e69337c3163ff2b36"
+      }
+    ],
+    "Robot foundation models": [],
+    "World models": [
+      {
+        "title": "General agents need world models",
+        "url": "https://www.semanticscholar.org/paper/8b8cd4b425e4084967c78240f3697e359ec9a813"
+      },
+      {
+        "title": "DriveDreamer: Towards Real-World-Drive World Models for Autonomous Driving",
+        "url": "https://www.semanticscholar.org/paper/28695a0d2264dcbf85788f208d4a4a458124023c"
+      }
+    ],
+    "Multimodal foundation models": [],
+    "Unified tokenization multimodal": [],
+    "Vision-language models": [
+      {
+        "title": "On the transfer learning behavior of domain-specific vision-language models in screening mammography.",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/41580256/"
+      },
+      {
+        "title": "Privacy-preserving personalized federated prompt learning for vision-language models.",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/41135319/"
+      }
+    ],
+    "Vision-language-action": [],
+    "Physics-aware neural networks": [],
+    "Causal reasoning AI": [],
+    "Generative world simulation": [
+      {
+        "title": "The Future of Autonomy Testing: Sensor Simulation, Mixed Reality, and Generative World Models",
+        "url": "https://www.semanticscholar.org/paper/d7dec8ea99abf07f712a1aa757ccbd8f2a5db8c5"
+      }
+    ],
+    "3D scene reconstruction": [],
+    "4D scene understanding": [],
+    "Neural Radiance Fields (NeRF)": [],
+    "Gaussian splatting": [
+      {
+        "title": "GaussianCAD: Robust self-supervised CAD reconstruction from three orthographic views using 3D Gaussian Splatting",
+        "url": "https://doi.org/10.1016/j.compeleceng.2026.111077"
+      },
+      {
+        "title": "PS-GS: Gaussian splatting for multi-view photometric stereo",
+        "url": "https://doi.org/10.1016/j.cag.2026.104561"
+      },
+      {
+        "title": "Distributed 3D Gaussian Splatting for High-resolution Isosurface Visualization",
+        "url": "https://doi.org/10.2352/ei.2026.38.1.vda-350"
+      },
+      {
+        "title": "LocalGaussStyle: A Method for Localized Style Transfer on 3D Gaussian Splatting",
+        "url": "https://doi.org/10.3390/electronics15051018"
+      },
+      {
+        "title": "Stereo Gaussian Splatting with Adaptive Scene Depth Estimation for Semantic Mapping",
+        "url": "https://doi.org/10.3390/jimaging12030105"
+      },
+      {
+        "title": "Hi-LSplat: Hierarchical 3D Language Gaussian Splatting.",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/41774583/"
+      },
+      {
+        "title": "ESGaussianFace: Emotional and Stylized Audio-Driven Facial Animation via 3D Gaussian Splatting.",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/41525576/"
+      },
+      {
+        "title": "GeoTexDensifier: Geometry-Texture-Aware Densification for High-Quality Photorealistic 3D Gaussian Splatting.",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/41525575/"
+      },
+      {
+        "title": "SGGS: Semantic-Guided 3D Gaussian Splatting With Adaptive Rendering.",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/41525573/"
+      },
+      {
+        "title": "DynAvatar: Dynamic 3D Head Avatar Deformation With Expression Guided Gaussian Splatting.",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/41343319/"
+      },
+      {
+        "title": "Depth-consistent 3D Gaussian Splatting via physical defocus modeling and multi-view geometric supervision.",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/41265231/"
+      },
+      {
+        "title": "Topo4D++: Realistic Physically Based 4D Head Capture With Topology-Preserving Gaussian Splatting and Expression Priors.",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/41182943/"
+      }
+    ],
+    "Spatial intelligence AI": [],
+    "Digital twin AI": [
+      {
+        "title": "Cyber Defense Digital Twins: A Federated Learning and Zero-Trust AI Architecture for Autonomous Threat Prediction and Response",
+        "url": "https://ijsrcseit.com/index.php/home/article/download/CSEIT251116279/CSEIT251116279"
+      },
+      {
+        "title": "Forensic 3D avatars - AI-assisted injury detection and interactive digital-twin visualization.",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/41766042/"
+      }
+    ],
+    "Scene graph generation": [
+      {
+        "title": "Human-Inspired Scene Understanding: A Grounded Cognition Method for Unbiased Scene Graph Generation.",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/41269850/"
+      }
+    ],
+    "Monocular depth estimation": [],
+    "Autonomous agents": [],
+    "Multi-agent coordination": [],
+    "Robot planning systems": [],
+    "Task and motion planning": [],
+    "Robot imitation learning": [
+      {
+        "title": "Robot Imitation Learning Based on Gaussian Processes",
+        "url": "https://www.semanticscholar.org/paper/6a53ab1082a98382c03eefdb188231d3dff6848d"
+      },
+      {
+        "title": "VIOLA: Object-Centric Imitation Learning for Vision-Based Robot Manipulation",
+        "url": "https://www.semanticscholar.org/paper/2021e23e677926222127ff938cb5fed7eb8bd5b0"
+      },
+      {
+        "title": "Development and Stability Analysis of an Imitation Learning-Based Pose Planning Approach for Multi-Section Continuum Robot",
+        "url": "https://ieeexplore.ieee.org/ielx7/6287639/8948470/09099824.pdf"
+      }
+    ],
+    "Self-supervised robot learning": [],
+    "Swarm robotics": [
+      {
+        "title": "A review: Swarm Robotics: Cooperative Control in Multi-Agent Systems",
+        "url": "https://www.e3s-conferences.org/articles/e3sconf/pdf/2024/35/e3sconf_icarae2023_03013.pdf"
+      },
+      {
+        "title": "Underwater Optical Wireless Communications in Swarm Robotics: A Tutorial",
+        "url": "https://doi.org/10.1109/comst.2021.3111984"
+      },
+      {
+        "title": "Swarm robotics – a case study: bat robotics",
+        "url": "https://www.semanticscholar.org/paper/4ae86b2f54e05b83b0efcb4a2a6c8c4f21bf6062"
+      },
+      {
+        "title": "Time-varying algorithm for swarm robotics",
+        "url": "https://doi.org/10.1109/jas.2017.7510685"
+      },
+      {
+        "title": "Scenarios of Swarm Robotics",
+        "url": "https://www.semanticscholar.org/paper/e78ea43aa4901d20890cf5086aef06a8cc1414a4"
+      },
+      {
+        "title": "Security in Swarm Robotics",
+        "url": "https://www.semanticscholar.org/paper/a85062ab40ac84d82857f44e82c03ad271737859"
+      },
+      {
+        "title": "A Survey on Swarm Robotics",
+        "url": "https://www.semanticscholar.org/paper/eda9fedfa52d58e32252b3ccf19ea0d8829c3675"
+      },
+      {
+        "title": "An Overview of Swarm Robotics for Search and Rescue Applications",
+        "url": "https://www.semanticscholar.org/paper/244b99a6bb86eb999337bd00c24f819e493c9eaa"
+      },
+      {
+        "title": "Swarm Robotics",
+        "url": "https://doi.org/10.1007/978-3-319-62533-1_15"
+      },
+      {
+        "title": "Rethinking Wildfire Suppression With Swarm Robotics",
+        "url": "https://www.semanticscholar.org/paper/8c4d7e9a524592c1f0d83fcd9868241454d72290"
+      },
+      {
+        "title": "The SAGA concept: Swarm Robotics for Agricultural Applications",
+        "url": "https://www.semanticscholar.org/paper/d8acb1d3a6d417092588fa6028c8d0c1391ca328"
+      },
+      {
+        "title": "Underwater swarm robotics: Challenges and opportunities",
+        "url": "https://dro.deakin.edu.au/articles/chapter/Underwater_swarm_robotics_Challenges_and_opportunities/20829835/2/files/37086331.pdf"
+      },
+      {
+        "title": "Fundamental Collective Behaviors in Swarm Robotics",
+        "url": "https://www.semanticscholar.org/paper/36b1d11b832b0562b83842518010fbcaa3754554"
+      }
+    ],
+    "Edge AI inference": [
+      {
+        "title": "Containerized Wearable Edge AI Inference Framework in Mobile Health Systems",
+        "url": "https://www.semanticscholar.org/paper/ffb40e69d371dd0d936611e344afff27d46a8a60"
+      },
+      {
+        "title": "Exploring Edge AI Inference in Heterogeneous Environments: Requirements, Challenges, and Solutions",
+        "url": "https://www.semanticscholar.org/paper/2ddefe2fd414e6dc59e37e7f0d9618f1e9a6737e"
+      },
+      {
+        "title": "Objective-Driven Differentiable Optimization of Traffic Prediction and Resource Allocation for Split AI Inference Edge Networks",
+        "url": "https://doi.org/10.1109/tmlcn.2024.3449831"
+      }
+    ],
+    "On-device AI models": [],
+    "Neuromorphic computing": [
+      {
+        "title": "Iodide-Coated CsPbBr(3) Perovskite Nanowires for Resistive-Switching Memory in Neuromorphic Systems and Edge Computing.",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/41774000/"
+      },
+      {
+        "title": "Interface engineered V(2)O(5)-based flexible memristors towards high-performance brain-inspired neuromorphic computing.",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/41405274/"
+      }
+    ],
+    "AI inference accelerators": [
+      {
+        "title": "WActiGrad: Structured Pruning for Efficient Finetuning and Inference of Large Language Models on AI Accelerators",
+        "url": "https://www.semanticscholar.org/paper/eecefd5e6e954cdab4df803efd172b31b8b89f21"
+      }
+    ],
+    "AI digital simulation environments": [],
+    "AI training simulation": [],
+    "Satellite sensing AI": [],
+    "Planetary intelligence": [
+      {
+        "title": "Taxing Artificial Intelligence and Robots: Critical Assessment of Potential Policy Solutions and Recommendation for Alternative Approaches – Sovereign Measure: Education Taxes/Global Measure: Global Education Tax or Planetary Tax",
+        "url": "https://www.semanticscholar.org/paper/7e17ee926384b78adf3b0bec8ee7ba61e4978f80"
+      },
+      {
+        "title": "ARTIFICIAL INTELLIGENCE FOR FLACCID PLANETARY SYSTEM",
+        "url": "https://www.semanticscholar.org/paper/918305e4d954e8870d651807a33c0a2618eaf99c"
+      },
+      {
+        "title": "Development of Planetary Exploration Rover with Advanced Mobility and Intelligence",
+        "url": "https://www.semanticscholar.org/paper/e22dd580335b6d5543bf6693f7aad1f83af1d009"
+      },
+      {
+        "title": "Intelligence for Human-Assistant Planetary Surface Robots",
+        "url": "https://www.semanticscholar.org/paper/4046e60bf173dddb4d9a076cea829f885f7f241c"
+      }
+    ]
+  }
+}

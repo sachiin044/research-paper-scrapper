@@ -18,7 +18,7 @@ class CrossrefAdapter(BaseSearchAdapter):
         results = []
         try:
             params = {
-                "query": request.and_query(" "),
+                "query": request.and_quoted_query(" "),
                 "rows": 500, # Large batch as limit is gone
                 "sort": "published",
                 "order": "desc",

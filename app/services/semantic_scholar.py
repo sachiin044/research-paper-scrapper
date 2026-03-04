@@ -18,7 +18,7 @@ class SemanticScholarAdapter(BaseSearchAdapter):
         results = []
         try:
             params = {
-                "query": request.and_query(" "),
+                "query": request.and_quoted_query(" "),
                 "limit": 100, # Max allowed by S2 graph API without pagination
                 "fields": "title,publicationDate,externalIds,openAccessPdf,url"
             }

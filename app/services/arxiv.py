@@ -20,7 +20,7 @@ class ArxivAdapter(BaseSearchAdapter):
             # We fetch a large number of records since limit is removed, 
             # and rely on the date filter to constrain the result set
             params = {
-                "search_query": " AND ".join(f"all:{kw}" for kw in request.keyword_list) or f"all:{request.keywords}",
+                "search_query": " AND ".join(f"all:{kw}" for kw in request.quoted_keyword_list),
                 "sortBy": "submittedDate",
                 "sortOrder": "descending",
                 "start": 0,
@@ -67,18 +67,29 @@ class ArxivAdapter(BaseSearchAdapter):
                     if name_elem is not None and name_elem.text:
                         authors.append(name_elem.text.strip())
                         
+                # ID element as ultimate fallback
+                id_elem = entry.find('atom:id', ns)
+                entry_id = id_elem.text.strip() if id_elem is not None else None
+                
                 pdf_url = None
+                alt_url = None
                 for link in entry.findall('atom:link', ns):
-                    if link.attrib.get('title') == 'pdf':
-                        pdf_url = link.attrib.get('href')
-                        break
+                    rel = link.attrib.get('rel')
+                    title = link.attrib.get('title')
+                    href = link.attrib.get('href')
+                    
+                    if title == 'pdf' or (rel == 'related' and link.attrib.get('type') == 'application/pdf'):
+                        pdf_url = href
+                    elif rel == 'alternate':
+                        alt_url = href
                         
                 doi = None
                 doi_elem = entry.find('arxiv:doi', arxiv_ns)
                 if doi_elem is not None:
                     doi = doi_elem.text
                     
-                url = pdf_url or f"https://arxiv.org/abs/{doi}" if doi else None
+                # Robust URL selection: PDF first, then abstract page, then entry ID
+                url = pdf_url or alt_url or entry_id or (f"https://arxiv.org/abs/{doi}" if doi else None)
 
                 results.append(PaperResponse(
                     title=title,

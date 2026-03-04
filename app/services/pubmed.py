@@ -20,7 +20,7 @@ class PubMedAdapter(BaseSearchAdapter):
             # Step 1: Search for IDs
             search_params = {
                 "db": "pubmed",
-                "term": request.and_query(" AND "),
+                "term": request.and_quoted_query(" AND "),
                 "retmax": 1000, # Large batch
                 "retmode": "json",
                 "sort": "date"

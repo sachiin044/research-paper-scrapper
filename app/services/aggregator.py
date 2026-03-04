@@ -23,73 +23,82 @@ def _normalize_title(title: str) -> str:
     # Lowercase, retain alphanumeric, strip excess spaces
     return re.sub(r'[^a-z0-9]', '', title.lower().strip())
 
-async def aggregate_search(request: SearchRequest) -> List[PaperResponse]:
-    """Aggregate search results from multiple APIs concurrently."""
+async def aggregate_search(request: SearchRequest) -> Dict[str, List[PaperResponse]]:
+    """Aggregate search results from multiple APIs grouped by keyword."""
     
     limits = httpx.Limits(max_connections=settings.max_concurrent_requests)
     timeout = httpx.Timeout(settings.timeout_seconds)
     
+    grouped_results: Dict[str, List[PaperResponse]] = {}
+    
     async with httpx.AsyncClient(limits=limits, timeout=timeout) as client:
-        # Initialize active adapters
-        adapters = [
-            ArxivAdapter(client),
-            SemanticScholarAdapter(client),
-            CrossrefAdapter(client),
-            PubMedAdapter(client),
-            CoreAdapter(client)
-        ]
-        
-        # Execute concurrent tasks
-        tasks = [adapter.search(request) for adapter in adapters]
-        results_lists = await asyncio.gather(*tasks, return_exceptions=True)
-        
-    all_papers: List[PaperResponse] = []
-    
-    for result in results_lists:
-        if isinstance(result, list):
-            all_papers.extend(result)
-        elif isinstance(result, Exception):
-            logger.error(f"A search adapter failed globally: {result}")
+        # We'll process each keyword (or comma-separated set) independently as requested
+        for keyword in request.keyword_list:
+            # Create a temporary request for just this keyword
+            single_request = SearchRequest(keywords=keyword, days=request.days)
             
-    # Deduplication
-    deduped_papers: List[PaperResponse] = []
-    seen_dois = set()
-    seen_titles = set()
-    
-    for paper in all_papers:
-        if not paper.title or not paper.title.strip():
-            continue
+            adapters = [
+                ArxivAdapter(client),
+                SemanticScholarAdapter(client),
+                CrossrefAdapter(client),
+                PubMedAdapter(client),
+                CoreAdapter(client)
+            ]
             
-        is_duplicate = False
-        
-        # Try dedup by exact DOI
-        if paper.doi:
-            doi_lower = paper.doi.lower()
-            if doi_lower in seen_dois:
-                is_duplicate = True
-            else:
-                seen_dois.add(doi_lower)
-                
-        # Try dedup by normalized title if no DOI or DOI was fresh
-        if not is_duplicate and paper.title:
-            norm_title = _normalize_title(paper.title)
-            if len(norm_title) > 10:  # Only if title is somewhat descriptive
-                if norm_title in seen_titles:
-                    is_duplicate = True
-                else:
-                    seen_titles.add(norm_title)
+            # Execute concurrent tasks for this specific keyword
+            tasks = [adapter.search(single_request) for adapter in adapters]
+            results_lists = await asyncio.gather(*tasks, return_exceptions=True)
+            
+            kw_papers: List[PaperResponse] = []
+            for result in results_lists:
+                if isinstance(result, list):
+                    kw_papers.extend(result)
+                elif isinstance(result, Exception):
+                    logger.error(f"A search adapter failed for keyword '{keyword}': {result}")
+            
+            # Deduplication for this keyword
+            deduped_kw_papers: List[PaperResponse] = []
+            seen_dois = set()
+            seen_titles = set()
+            
+            for paper in kw_papers:
+                if not paper.title or not paper.title.strip():
+                    continue
                     
-        if not is_duplicate:
-            deduped_papers.append(paper)
+                is_duplicate = False
+                
+                # RELEVANCE FILTER: Ensure keyword is actually in the title
+                # We normalize both for comparison. 
+                # For multi-word keywords like "Embodied AI", we require all words to match.
+                norm_title_low = paper.title.lower()
+                kw_words = [w.lower() for w in keyword.split() if len(w) > 1]
+                if not all(w in norm_title_low for w in kw_words):
+                    continue # Skip irrelevant results
+                
+                if paper.doi:
+                    doi_lower = paper.doi.lower()
+                    if doi_lower in seen_dois:
+                        is_duplicate = True
+                    else:
+                        seen_dois.add(doi_lower)
+                        
+                if not is_duplicate and paper.title:
+                    norm_title = _normalize_title(paper.title)
+                    if len(norm_title) > 10:
+                        if norm_title in seen_titles:
+                            is_duplicate = True
+                        else:
+                            seen_titles.add(norm_title)
+                            
+                if not is_duplicate:
+                    deduped_kw_papers.append(paper)
             
-    # Optional semantic deduplication stub
-    deduped_papers = semantic_deduplicate(deduped_papers)
+            # Optional semantic deduplication stub
+            deduped_kw_papers = semantic_deduplicate(deduped_kw_papers)
             
-    # Sort by safest available date (newest first)
-    def sort_key(p: PaperResponse):
-        return p.published_date or "0000-00-00T00:00:00Z"
-        
-    deduped_papers.sort(key=sort_key, reverse=True)
-    
-    # Return all collected items without an artificial limit
-    return deduped_papers
+            # Sort newest first
+            deduped_kw_papers.sort(key=lambda p: p.published_date or "0000-00-00T00:00:00Z", reverse=True)
+            
+            grouped_results[keyword] = deduped_kw_papers[:15]
+            
+    return grouped_results

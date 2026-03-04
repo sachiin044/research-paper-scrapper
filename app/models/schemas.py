@@ -1,5 +1,5 @@
 from pydantic import BaseModel, Field, field_validator
-from typing import List, Optional
+from typing import List, Optional, Dict
 
 class SearchRequest(BaseModel):
     keywords: str = Field(..., description="Keywords to search for (comma-separated for AND logic)")
@@ -10,9 +10,18 @@ class SearchRequest(BaseModel):
         """Return individual keywords split by comma, stripped of whitespace."""
         return [kw.strip() for kw in self.keywords.split(",") if kw.strip()]
 
+    @property
+    def quoted_keyword_list(self) -> list[str]:
+        """Return individual keywords wrapped in quotes for phrase searching."""
+        return [f'"{kw}"' if " " in kw else kw for kw in self.keyword_list]
+
     def and_query(self, sep: str = " AND ") -> str:
         """Join all keywords with `sep` (defaults to ' AND ')."""
         return sep.join(self.keyword_list)
+
+    def and_quoted_query(self, sep: str = " AND ") -> str:
+        """Join all quoted keywords with `sep`."""
+        return sep.join(self.quoted_keyword_list)
 
 class PaperResponse(BaseModel):
     title: str = Field(..., min_length=2, description="Title of the paper")
@@ -32,4 +41,4 @@ class PaperResponse(BaseModel):
 class SearchResponse(BaseModel):
     query: str = Field(..., description="The query string that was executed")
     results_count: int = Field(..., description="Total number of results returned")
-    results: List[PaperResponse] = Field(..., description="List of paper metadata")
+    results: Dict[str, List[PaperResponse]] = Field(..., description="Grouped results by keyword")
